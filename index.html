@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUMANJI: Seguridad en Equipos Informáticos | MF486_3</title>
+<style>
+:root{--jungle:#173d2b;--leaf:#28613e;--gold:#e4b64e;--paper:#f5e7c5;--ink:#241b12;--red:#a6382b;--blue:#245b79}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#10291f,#254d32 55%,#10291f);color:var(--ink);font-family:Georgia,serif}
+header{padding:30px 18px 24px;text-align:center;color:#fff;background:linear-gradient(90deg,rgba(10,25,17,.94),rgba(25,63,38,.88)),repeating-linear-gradient(45deg,#244c30 0 12px,#1c3e29 12px 24px);border-bottom:5px solid var(--gold)}
+.kicker{letter-spacing:.18em;text-transform:uppercase;color:#f2d88c;font:700 .78rem Arial,sans-serif}
+h1{font-size:clamp(2rem,6vw,4rem);margin:8px 0;text-shadow:3px 4px #542a16;color:#f4c85f}
+.subtitle{font-size:clamp(1rem,2.5vw,1.35rem);margin:0}
+.teacher{margin-top:14px;color:#ffe9b0;font:bold 1rem Arial,sans-serif}
+main{max-width:980px;margin:26px auto;padding:0 16px 40px}
+.panel{background:var(--paper);border:4px solid #8a5a2c;border-radius:16px;box-shadow:0 12px 28px #07170f99;padding:clamp(18px,4vw,30px);margin-bottom:20px}
+h2{margin-top:0;color:#315b35}
+.intro{font-size:1.08rem;line-height:1.55}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.rule{background:#e8d5a9;border:1px solid #b38a4d;border-radius:10px;padding:12px}
+button{border:0;border-radius:10px;padding:13px 20px;font:bold 1rem Arial,sans-serif;cursor:pointer;background:var(--red);color:white;box-shadow:0 4px 0 #68251e;transition:.15s}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button.secondary{background:#315b35;box-shadow:0 4px 0 #193a25}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:bold .95rem Arial,sans-serif;color:#315b35}
+.track{height:12px;background:#d1bd8e;border-radius:99px;overflow:hidden;margin:12px 0 22px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#39764a,#d5a63d);transition:width .3s}
+.category{display:inline-block;background:#315b35;color:#fff;padding:6px 10px;border-radius:99px;font:700 .78rem Arial,sans-serif}
+.question{font-size:clamp(1.2rem,3vw,1.55rem);line-height:1.35;margin:16px 0}
+.answers{display:grid;gap:10px}
+.answer{display:block;width:100%;text-align:left;background:#fff8e8;color:#2b2419;border:2px solid #b99a61;box-shadow:none;padding:14px 16px;font:1rem/1.4 Arial,sans-serif}
+.answer:hover{background:#f6e5bb}
+.answer.selected{border-color:#315b35;background:#e0efdc}
+.answer.correct{border-color:#26733c;background:#d8efd9}
+.answer.wrong{border-color:#a6382b;background:#f5d9d3}
+.feedback{margin-top:16px;padding:14px;border-radius:10px;line-height:1.5;background:#e8d5a9;border-left:5px solid var(--gold)}
+.feedback.good{border-color:#26733c;background:#dcebd8}
+.feedback.bad{border-color:#a6382b;background:#f1d8d1}
+.small{font: .88rem Arial,sans-serif;color:#5a4b32}
+.score{font-size:2.4rem;font-weight:bold;color:#315b35}
+footer{text-align:center;color:#e8d6a8;padding:0 16px 28px;font: .9rem Arial,sans-serif}
+@media(max-width:520px){.panel{padding:17px}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Una aventura de aprendizaje</div>
+  <h1>JUMANJI</h1>
+  <p class="subtitle">MF486_3 · Seguridad en Equipos Informáticos</p>
+  <div class="teacher">Docente FPE: Elián Blanco</div>
+</header>
+<main>
+  <section id="welcome" class="panel">
+    <h2>¿Te atreves a entrar en la jungla digital?</h2>
+    <p class="intro">El tablero te ha elegido. Para completar la aventura tendrás que superar pruebas sobre protección de equipos, amenazas, contraseñas, copias de seguridad, redes y buenas prácticas. Cada respuesta correcta te acerca a la salida. ¡Piensa antes de actuar!</p>
+    <div class="rules">
+      <div class="rule"><strong>🎲 Objetivo</strong><br>Supera las 12 pruebas y consigue la máxima puntuación.</div>
+      <div class="rule"><strong>🛡️ Cómo jugar</strong><br>Lee cada reto y selecciona una única respuesta.</div>
+      <div class="rule"><strong>🧭 Aprendizaje</strong><br>Tras responder, recibirás una explicación para reforzar el contenido.</div>
+      <div class="rule"><strong>🏆 Victoria</strong><br>Al terminar verás tu resultado y podrás repetir la aventura.</div>
+    </div>
+    <p class="small">Actividad didáctica de repaso. Cada acierto suma 1 punto. No se descuentan puntos por error.</p>
+    <div class="actions"><button id="startBtn">Comenzar la aventura</button></div>
+  </section>
+
+  <section id="game" class="panel hidden" aria-live="polite">
+    <div class="topline"><span id="counter">Prueba 1 de 12</span><span id="scoreLabel">Aciertos: 0</span></div>
+    <div class="track"><div id="progress" class="fill"></div></div>
+    <span id="category" class="category">Protección</span>
+    <h2 class="question" id="question"></h2>
+    <div class="answers" id="answers"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div class="actions">
+      <button id="nextBtn" disabled>Siguiente prueba</button>
+      <button id="quitBtn" class="secondary">Salir al inicio</button>
+    </div>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <h2>¡Has llegado al final de la jungla!</h2>
+    <p class="intro">Tu resultado en la aventura de seguridad informática:</p>
+    <div class="score" id="finalScore">0/12</div>
+    <h3 id="resultTitle"></h3>
+    <p id="resultText" class="intro"></p>
+    <div class="track"><div id="finalProgress" class="fill"></div></div>
+    <p id="review" class="small"></p>
+    <div class="actions"><button id="restartBtn">Volver a jugar</button></div>
+  </section>
+</main>
+<footer>MF486_3 · Seguridad en Equipos Informáticos · Docente FPE: Elián Blanco</footer>
+<script>
+const questions = [
+{c:"Contraseñas",q:"Un compañero utiliza la contraseña «123456» para acceder a su equipo. ¿Qué recomendación es la más adecuada?",a:["Mantenerla porque es fácil de recordar.","Cambiarla por una contraseña larga, única y difícil de adivinar.","Compartirla con el equipo para que todos puedan entrar."],ok:1,e:"Las contraseñas deben ser robustas y únicas. Una frase de contraseña larga y un gestor de contraseñas ayudan a proteger las cuentas."},
+{c:"Malware",q:"Recibes un correo inesperado con un archivo adjunto que dice «Factura urgente». ¿Qué deberías hacer?",a:["Abrirlo para comprobar qué contiene.","Reenviarlo a todos para preguntar si es legítimo.","Verificar el remitente y la solicitud por un canal fiable antes de abrirlo."],ok:2,e:"Los archivos inesperados pueden contener malware. Comprueba el remitente y el contexto; si hay dudas, consulta con el supuesto emisor o con soporte."},
+{c:"Actualizaciones",q:"¿Por qué es importante instalar las actualizaciones de seguridad del sistema operativo?",a:["Porque corrigen vulnerabilidades y errores que podrían aprovecharse.","Porque hacen que nunca sea necesario usar antivirus.","Porque eliminan automáticamente todos los archivos antiguos."],ok:0,e:"Las actualizaciones corrigen fallos y vulnerabilidades conocidas. Deben instalarse desde los canales oficiales y de forma periódica."},
+{c:"Copias de seguridad",q:"Un equipo contiene documentos importantes. ¿Cuál es la mejor práctica para evitar perderlos?",a:["Guardar todo únicamente en el escritorio.","Realizar copias de seguridad periódicas y comprobar que pueden restaurarse.","Confiar en que el disco duro no fallará."],ok:1,e:"Las copias de seguridad permiten recuperar información. Conviene automatizarlas, mantener copias separadas y probar la restauración."},
+{c:"Redes",q:"Estás en una cafetería y necesitas conectarte a una red Wi-Fi pública. ¿Qué medida reduce el riesgo?",a:["Desactivar el cortafuegos para mejorar la conexión.","Conectarte a cualquier red que tenga el nombre del local.","Evitar operaciones sensibles y usar una conexión segura, como una VPN de confianza."],ok:2,e:"Las redes públicas pueden ser inseguras o estar suplantadas. Evita acceder a información sensible y utiliza conexiones cifradas y servicios de confianza."},
+{c:"Antivirus",q:"¿Cuál es la función principal de un antivirus o solución antimalware?",a:["Detectar, bloquear y ayudar a eliminar software malicioso.","Aumentar la velocidad de internet.","Sustituir todas las actualizaciones del sistema."],ok:0,e:"Las soluciones antimalware ayudan a detectar y bloquear amenazas. Deben mantenerse actualizadas y complementarse con hábitos seguros."},
+{c:"Phishing",q:"Un mensaje afirma que tu cuenta será bloqueada y te pide introducir tu contraseña en un enlace. ¿Qué indicio resulta sospechoso?",a:["Que el mensaje incluya un saludo.","La urgencia y el enlace que solicita credenciales.","Que llegue durante el horario laboral."],ok:1,e:"La presión para actuar deprisa y las solicitudes de credenciales mediante enlaces son señales habituales de phishing. Accede escribiendo la dirección oficial."},
+{c:"Permisos",q:"¿Qué principio debe aplicarse al asignar permisos a las personas usuarias?",a:["Dar permisos de administrador a todo el mundo.","Permitir el acceso a todos los archivos por comodidad.","Conceder solo los permisos necesarios para realizar cada tarea."],ok:2,e:"El principio de mínimo privilegio limita el daño que puede causar un error o una cuenta comprometida."},
+{c:"Dispositivos",q:"Te ausentas unos minutos de tu puesto de trabajo. ¿Qué deberías hacer?",a:["Bloquear la sesión del equipo.","Dejar la sesión abierta si estás cerca.","Apagar el monitor, pero mantener la sesión desbloqueada."],ok:0,e:"Bloquear la sesión impide que otra persona utilice el equipo mientras estás ausente. Usa el bloqueo automático cuando sea posible."},
+{c:"Cortafuegos",q:"¿Para qué sirve principalmente un cortafuegos (firewall)?",a:["Para crear copias de seguridad.","Para controlar el tráfico de red entrante y saliente según unas reglas.","Para cifrar automáticamente todos los documentos."],ok:1,e:"Un cortafuegos filtra conexiones de red según reglas definidas. Es una capa de protección, no una solución única."},
+{c:"Incidentes",q:"Detectas actividad extraña y ventanas emergentes que no desaparecen. ¿Cuál es una actuación prudente?",a:["Ignorarlo y continuar trabajando.","Descargar cualquier programa de limpieza que aparezca en un anuncio.","Avisar al responsable o soporte siguiendo el procedimiento y evitar manipular evidencias."],ok:2,e:"Ante un posible incidente, informa por los canales establecidos. No instales herramientas desconocidas ni borres evidencias sin indicación."},
+{c:"Seguridad física",q:"¿Qué práctica ayuda a proteger físicamente un equipo informático?",a:["Mantenerlo en un lugar controlado y evitar que personas no autorizadas accedan a él.","Dejarlo siempre conectado y sin supervisión en zonas públicas.","Anotar las claves en una etiqueta pegada al equipo."],ok:0,e:"La seguridad física complementa la lógica: controla el acceso, protege los dispositivos y evita la exposición de credenciales."}
+];
+let order=[],index=0,score=0,answered=false,missed=[];
+const $=id=>document.getElementById(id);
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function show(section){["welcome","game","result"].forEach(id=>$(id).classList.toggle("hidden",id!==section))}
+function start(){order=shuffle(questions);index=0;score=0;missed=[];show("game");render()}
+function render(){
+ const item=order[index];answered=false;
+ $("counter").textContent=`Prueba ${index+1} de ${order.length}`;
+ $("scoreLabel").textContent=`Aciertos: ${score}`;
+ $("progress").style.width=`${index/order.length*100}%`;
+ $("category").textContent=item.c;$("question").textContent=item.q;
+ $("feedback").className="feedback hidden";$("feedback").textContent="";
+ $("nextBtn").disabled=true;$("nextBtn").textContent=index===order.length-1?"Ver resultado":"Siguiente prueba";
+ $("answers").innerHTML="";
+ item.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=`${String.fromCharCode(65+i)}. ${answer}`;b.addEventListener("click",()=>choose(i));$("answers").appendChild(b)});
+}
+function choose(choice){
+ if(answered)return;answered=true;
+ const item=order[index],buttons=[...$("answers").children],correct=choice===item.ok;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.ok)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});
+ if(correct)score++;else missed.push(item.c);
+ $("scoreLabel").textContent=`Aciertos: ${score}`;
+ $("feedback").className=`feedback ${correct?"good":"bad"}`;
+ $("feedback").innerHTML=`<strong>${correct?"¡Correcto! Has superado el reto.":"No has superado esta prueba."}</strong><br>${item.e}`;
+ $("nextBtn").disabled=false;
+}
+function next(){if(!answered)return;if(index<order.length-1){index++;render()}else finish()}
+function finish(){
+ show("result");$("finalScore").textContent=`${score}/${order.length}`;$("finalProgress").style.width=`${score/order.length*100}%`;
+ let title,text;
+ if(score>=10){title="¡Explorador/a experto/a!";text="Dominas muy bien los conceptos esenciales. La jungla digital está más segura contigo."}
+ else if(score>=7){title="¡Buen trabajo, aventurero/a!";text="Tienes una buena base. Repasa las explicaciones de los retos fallados para consolidar tus conocimientos."}
+ else{title="La aventura continúa";text="Has identificado aspectos que conviene reforzar. Vuelve a repasar los contenidos y prueba de nuevo: cada intento cuenta."}
+ $("resultTitle").textContent=title;$("resultText").textContent=text;
+ $("review").textContent=missed.length?`Temas para repasar: ${[...new Set(missed)].join(" · ")}.`:"¡Enhorabuena! Has acertado todas las pruebas.";
+}
+$("startBtn").addEventListener("click",start);$("nextBtn").addEventListener("click",next);
+$("quitBtn").addEventListener("click",()=>show("welcome"));$("restartBtn").addEventListener("click",start);
+</script>
+</body>
+</html>
